@@ -1,6 +1,8 @@
 import os
 import sys
 
+# Explicitly add the student folder so CodeGrade can find task_utils.py and validation.py
+sys.path.insert(0, "/home/codegrade/student")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import task_utils

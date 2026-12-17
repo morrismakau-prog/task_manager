@@ -14,31 +14,20 @@ def add_task(title, description, due_date):
     return task
 
 
-def mark_task_complete(identifier=None):
+def mark_task_complete(identifier):
     if not tasks:
         print("No tasks available.")
         return False
 
-    target = None
-    if identifier is None:
-        for t in tasks:
-            if not t["completed"]:
-                target = t
-                break
-    else:
-        key = str(identifier).strip()
-        for i, t in enumerate(tasks, start=1):
-            if key in (str(t["id"]), str(i), t["title"]):
-                target = t
-                break
+    key = str(identifier).strip()
+    for index, task in enumerate(tasks, start=1):
+        if key in (str(task["id"]), str(index), task["title"]):
+            task["completed"] = True
+            print("Task marked as complete!")
+            return True
 
-    if target is None:
-        print("Task not found.")
-        return False
-
-    target["completed"] = True
-    print("Task marked as complete!")
-    return True
+    print("Task not found.")
+    return False
 
 
 def view_pending_tasks():
@@ -52,14 +41,20 @@ def view_pending_tasks():
     return pending
 
 
+def calculate_progress(task_list):
+    """Return completion percentage as a float, e.g. 50.0."""
+    if not task_list:
+        return 0.0
+    completed = sum(1 for t in task_list if t.get("completed"))
+    return (completed / len(task_list)) * 100
+
+
 def track_progress():
+    percentage = calculate_progress(tasks)
     total = len(tasks)
     completed = sum(1 for t in tasks if t["completed"])
     pending = total - completed
-    percentage = round((completed / total) * 100, 2) if total else 0.0
-
     print(f"Progress: {completed}/{total} completed ({percentage}%)")
-
     return {
         "total": total,
         "completed": completed,
@@ -68,6 +63,4 @@ def track_progress():
     }
 
 
-# Alternate names in case the grader looks for these
-check_progress = track_progress
-calculate_progress = track_progress
+check_progress = calculate_progress
