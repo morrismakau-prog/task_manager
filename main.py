@@ -1,6 +1,7 @@
 import task_utils
 import validation
 
+
 def main():
     while True:
         print("\nTask Manager")
@@ -9,8 +10,8 @@ def main():
         print("3. View pending tasks")
         print("4. Track progress")
         print("5. Exit")
-        
-        choice = input("Choose an option: ")
+
+        choice = input("Choose an option: ").strip()
 
         if choice == "1":
             title = input("Enter task title: ")
@@ -34,25 +35,22 @@ def main():
             task_utils.add_task(title, description, due_date)
 
         elif choice == "2":
-            task_utils.view_pending_tasks()
-            try:
-                index = int(input("Enter the index number of the task to mark complete: "))
-                task_utils.mark_task_as_complete(index)
-            except ValueError:
-                print("Error: Please enter a valid number.")
+            task_id = input("Enter task number to mark complete: ").strip()
+            task_utils.mark_task_complete(task_id)
 
         elif choice == "3":
             task_utils.view_pending_tasks()
 
         elif choice == "4":
-            progress = task_utils.calculate_progress()
-            print(f"Progress: {progress:.2f}%")
+            task_utils.track_progress()
 
         elif choice == "5":
-            print("Goodbye!")
+            print("Exiting Task Manager.")
             break
+
         else:
-            print("Invalid option. Please choose 1-5.")
+            print("Invalid choice.")
+
 
 if __name__ == "__main__":
     main()
