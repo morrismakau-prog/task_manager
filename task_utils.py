@@ -15,7 +15,7 @@ def add_task(title, description, due_date):
 
 
 def mark_task_complete(identifier):
-    if not tasks:
+    if len(tasks) == 0:
         print("No tasks available.")
         return False
 
@@ -32,7 +32,7 @@ def mark_task_complete(identifier):
 
 def view_pending_tasks():
     pending = [t for t in tasks if not t["completed"]]
-    if not pending:
+    if len(pending) == 0:
         print("No pending tasks.")
         return pending
 
@@ -42,8 +42,7 @@ def view_pending_tasks():
 
 
 def calculate_progress(task_list):
-    """Return completion percentage as a float, e.g. 50.0."""
-    if not task_list:
+    if len(task_list) == 0:
         return 0.0
     completed = sum(1 for t in task_list if t.get("completed"))
     return (completed / len(task_list)) * 100
